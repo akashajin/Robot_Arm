@@ -1,0 +1,329 @@
+
+<mujoco model="my_arm">
+  <compiler meshdir="meshes"/>
+  <option timestep="0.001"/>
+
+  <asset>
+    <mesh name="base_arm" file="base arm.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_block" file="servo block.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="h_bone" file="H bone.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="forearm" file="forearm.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wrist" file="wrist.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_naked" file="servo naked.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="palm" file="palm.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="knuckle" file="knuckle.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="finger" file="finger.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="finger_tendon" file="finger tendon.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <geom name="fixed_base" type="mesh" mesh="base_arm"
+          rgba="0.4 0.6 0.8 1"/>
+
+    <geom name="servo1_housing" type="mesh" mesh="servo_block"
+          pos="0 -0.0147 0.031" euler="0 0 -90"
+          rgba="0.8 0.5 0.3 1"/>
+
+    <body name="servo2_housing" pos="0 -0.00415 0.087">
+      <joint name="servo1_rotation" type="hinge"
+             axis="0 0 1" ref="90"
+             limited="true" range="0 180"
+             damping="0.01" armature="0.001"/>
+      <inertial pos="0 0 0.012" mass="0.08"
+                diaginertia="0.00008 0.00008 0.00008"/>
+
+      <geom name="servo2_mesh" type="mesh" mesh="servo_block"
+            pos="0.01055 0.02515 0.0145"
+            euler="90 0 0"
+            contype="0" conaffinity="0"
+            rgba="0.3 0.8 0.5 1"/>
+
+      <body name="h_bone_body" pos="0 -0.031085 0.0145">
+        <joint name="servo2_rotation" type="hinge"
+               axis="0 1 0" limited="true"
+               range="-90 90"
+               damping="0.05" armature="0.005"/>
+        <inertial pos="-0.000143 0.028505 0.051844" mass="0.05"
+                  diaginertia="0.00015 0.00015 0.00015"/>
+
+        <geom name="h_bone_mesh" type="mesh" mesh="h_bone"
+              pos="-0.000143 0.028505 0.051844"
+              quat="0.5 0.5 -0.5 -0.5"
+              contype="0" conaffinity="0"
+              rgba="0.85 0.75 0.3 1"/>
+
+        <body name="servo3_housing" pos="0 0 0.1038">
+          <joint name="servo3_rotation" type="hinge"
+                 axis="0 1 0" ref="7"
+                 limited="true" range="-90 90"
+                 damping="0.01" armature="0.005"/>
+          <inertial pos="0.0063 0.028 0.035" mass="0.13"
+                    diaginertia="0.0006 0.0003 0.0006"/>
+
+          <geom name="servo3_mesh" type="mesh" mesh="servo_block"
+                pos="0.003 0.0562 0.0103"
+                quat="0.529592 0.529592 -0.468543 0.468543"
+                contype="0" conaffinity="0"
+                rgba="0.75 0.35 0.75 1"/>
+
+          <geom name="forearm_mesh" type="mesh" mesh="forearm"
+                pos="0.01165 0.03113 0.07487"
+                quat="-0.705788 0.043168 -0.043168 0.705788"
+                contype="0" conaffinity="0"
+                rgba="0.35 0.7 0.9 1"/>
+
+          <geom name="servo4_mesh" type="mesh" mesh="servo_block"
+                pos="0.01910 0.0062 0.1393"
+                quat="0.468543 -0.468543 0.529592 0.529592"
+                contype="0" conaffinity="0"
+                rgba="0.9 0.5 0.25 1"/>
+
+          <body name="wrist_body" pos="0.020437 0.0622 0.149852">
+            <joint name="servo4_rotation" type="hinge"
+                   axis="0 1 0" ref="-7.22"
+                   limited="true" range="-90 90"
+                   damping="0.05" armature="0.005"/>
+            <inertial pos="0 0 0.003364" mass="0.06"
+                      diaginertia="0.0001 0.0001 0.0001"/>
+
+            <geom name="wrist_mesh" type="mesh" mesh="wrist"
+                  pos="0 -0.02875 0.0549"
+                  quat="0 0.707107 -0.707107 0"
+                  contype="0" conaffinity="0"
+                  rgba="0.65 0.8 0.9 1"/>
+
+            <!-- SERVO 5: Confirmed alignment -->
+            <geom name="servo5_mesh" type="mesh" mesh="servo_naked"
+                  pos="0 -0.02875 0.0291"
+                  quat="0.707107 0 0 -0.707107"
+                  contype="0" conaffinity="0"
+                  rgba="0.85 0.45 0.2 1"/>
+
+            <!-- PALM: Confirmed alignment -->
+            <body name="palm_body"
+                  pos="0 -0.01875 0.0791"
+                  quat="0.707107 0 0 -0.707107">
+	      <site name="gripper_center" type="sphere" size="0.005" rgba="0.5 0.5 0.5 1" pos= "0 0 0.1"/>
+              <joint name="servo5_rotation" type="hinge"
+                     axis="0 0 1"
+                     limited="true" range="-90 90"
+                     damping="0.05" armature="0.005"/>
+
+              <inertial pos="0 0 0.025" mass="0.04"
+                        diaginertia="0.000025 0.000025 0.000025"/>
+
+              <geom name="palm_mesh" type="mesh" mesh="palm"
+                    contype="0" conaffinity="0"
+                    rgba="0.35 0.85 0.55 1"/>
+
+              <!-- SERVO 6: Fixed to palm -->
+              <geom name="servo6_mesh" type="mesh" mesh="servo_naked"
+                    pos="-0.005 0.043 0.025"
+                    quat="0.707107 0.707107 0 0"
+                    contype="0" conaffinity="0"
+                    rgba="0.85 0.45 0.2 1"/>
+
+              <!-- LEFT KNUCKLE -->
+              <!-- Physical neutral rotated +20 degrees -->
+              <!-- Servo 6 range: 110 to 180 degrees -->
+              <body name="left_knuckle_body"
+                    pos="-0.015 -0.002 0.025"
+                    quat="0.4055797877 0.4055797877 0.5792279653 -0.5792279653">
+
+                <joint name="servo6_rotation" type="hinge"
+                       axis="0 0 -1"
+                       ref="110"
+                       limited="true" range="110 180"
+                       damping="0.02" armature="0.001"/>
+
+                <inertial pos="0 -0.006016 0.0025" mass="0.01"
+                          diaginertia="0.00000146 0.000000364 0.00000178"/>
+
+                <geom name="left_knuckle_mesh"
+                      type="mesh" mesh="knuckle"
+                      euler="0 0 -90"
+                      contype="0" conaffinity="0"
+                      rgba="0.95 0.7 0.25 1"/>
+
+                <!-- LEFT FINGER: Free revolute -->
+                <!-- Orientation adjusted to preserve linkage -->
+                <body name="left_finger_body"
+                      pos="0 -0.030 0.0025"
+                      quat="0.9943804253 0 0 -0.1058658099">
+
+                  <joint name="left_finger_hinge" type="hinge"
+                         axis="0 0 -1"
+                         damping="0.005"/>
+
+                  <inertial pos="-0.023088 0.004098 0"
+                            mass="0.012"
+                            diaginertia="0.000002 0.000004 0.000005"/>
+
+                  <!-- Flat gripping surface faces inward -->
+                  <geom name="left_finger_mesh"
+                        type="mesh" mesh="finger"
+                        pos="-0.009785316 -0.002060970 0.005"
+                        quat="0 -0.994618409 -0.103606084 0"
+                        contype="0" conaffinity="0"
+                        rgba="0.9 0.8 0.5 1"/>
+
+                  <site name="left_finger_tendon_pin"
+                        pos="-0.024 -0.0025 0"
+                        size="0.0015"/>
+
+                </body>
+              </body>
+
+              <!-- RIGHT KNUCKLE -->
+              <!-- Physical neutral rotated -20 degrees -->
+              <!-- Passive, opposite to servo 6 -->
+              <body name="right_knuckle_body"
+                    pos="0.015 -0.002 0.025"
+                    quat="0.5792279653 0.5792279653 0.4055797877 -0.4055797877">
+
+                <joint name="right_knuckle_rotation" type="hinge"
+                       axis="0 0 -1"
+                       ref="-110"
+                       limited="true" range="-180 -110"
+                       damping="0.02" armature="0.001"/>
+
+                <inertial pos="0 0.006016 0.0025" mass="0.01"
+                          diaginertia="0.00000146 0.000000364 0.00000178"/>
+
+                <geom name="right_knuckle_mesh"
+                      type="mesh" mesh="knuckle"
+                      euler="0 0 90"
+                      contype="0" conaffinity="0"
+                      rgba="0.9 0.4 0.65 1"/>
+
+                <!-- RIGHT FINGER: Free revolute -->
+                <!-- Orientation adjusted to preserve linkage -->
+                <body name="right_finger_body"
+                      pos="0 0.030 0.0025"
+                      quat="0.9943804253 0 0 0.1058658099">
+
+                  <joint name="right_finger_hinge" type="hinge"
+                         axis="0 0 -1"
+                         damping="0.005"/>
+
+                  <inertial pos="-0.023088 -0.004098 0"
+                            mass="0.012"
+                            diaginertia="0.000002 0.000004 0.000005"/>
+
+                  <!-- Flat gripping surface faces inward -->
+                  <geom name="right_finger_mesh"
+                        type="mesh" mesh="finger"
+                        pos="-0.009785316 0.002060970 -0.005"
+                        quat="0.994618409 0 0 -0.103606084"
+                        contype="0" conaffinity="0"
+                        rgba="0.9 0.55 0.7 1"/>
+
+                  <site name="right_finger_tendon_pin"
+                        pos="-0.024 0.0025 0"
+                        size="0.0015"/>
+
+                </body>
+              </body>
+
+              <!-- LEFT TENDON: Free revolute on palm -->
+              <!-- Adjusted to match new knuckle starting pose -->
+              <body name="left_tendon_body"
+                    pos="-0.005 -0.0045 0.045"
+                    quat="0.1433361568 0.1433361568 -0.6924267081 0.6924267081">
+
+                <joint name="left_tendon_hinge" type="hinge"
+                       axis="0 0 -1"
+                       damping="0.003"/>
+
+                <inertial pos="0.015 0 0" mass="0.003"
+                          diaginertia="0.00000015 0.0000003 0.0000003"/>
+
+                <geom name="left_tendon_mesh"
+                      type="mesh" mesh="finger_tendon"
+                      pos="0.015 0 -0.0015"
+                      contype="0" conaffinity="0"
+                      rgba="0.95 0.72 0.3 1"/>
+
+                <site name="left_tendon_free_pin"
+                      pos="0.030 0 0"
+                      size="0.0015"/>
+
+              </body>
+
+              <!-- RIGHT TENDON: Free revolute on palm -->
+              <!-- Adjusted to match new knuckle starting pose -->
+              <body name="right_tendon_body"
+                    pos="0.005 -0.0045 0.045"
+                    quat="0.6924267082 0.6924267082 -0.1433361568 0.1433361568">
+
+                <joint name="right_tendon_hinge" type="hinge"
+                       axis="0 0 -1"
+                       damping="0.003"/>
+
+                <inertial pos="0.015 0 0" mass="0.003"
+                          diaginertia="0.00000015 0.0000003 0.0000003"/>
+
+                <geom name="right_tendon_mesh"
+                      type="mesh" mesh="finger_tendon"
+                      pos="0.015 0 -0.0015"
+                      contype="0" conaffinity="0"
+                      rgba="0.85 0.5 0.7 1"/>
+
+                <site name="right_tendon_free_pin"
+                      pos="0.030 0 0"
+                      size="0.0015"/>
+
+              </body>
+
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Opposite 1:1 knuckle coupling -->
+  <equality>
+    <joint name="opposed_knuckles"
+           joint1="right_knuckle_rotation"
+           joint2="servo6_rotation"
+           polycoef="0 -1 0 0 0"/>
+
+    <!-- Closed passive four-bar linkages -->
+    <connect name="left_finger_tendon_link"
+             site1="left_finger_tendon_pin"
+             site2="left_tendon_free_pin"/>
+
+    <connect name="right_finger_tendon_link"
+             site1="right_finger_tendon_pin"
+             site2="right_tendon_free_pin"/>
+  </equality>
+
+  <actuator>
+    <position name="servo1_command" joint="servo1_rotation"
+              kp="0.1" kv="0.01"
+              ctrllimited="true" ctrlrange="0 3.14159"/>
+
+    <position name="servo2_command" joint="servo2_rotation"
+              kp="2" kv="0.05"
+              ctrllimited="true" ctrlrange="-1.5708 1.5708"/>
+
+    <position name="servo3_command" joint="servo3_rotation"
+              kp="2" kv="0.05"
+              ctrllimited="true" ctrlrange="-1.5708 1.5708"/>
+
+    <position name="servo4_command" joint="servo4_rotation"
+              kp="2" kv="0.05"
+              ctrllimited="true" ctrlrange="-1.5708 1.5708"/>
+
+    <position name="servo5_command" joint="servo5_rotation"
+              kp="2" kv="0.05"
+              ctrllimited="true" ctrlrange="-1.5708 1.5708"/>
+
+    <!-- SERVO 6: 110 to 180 degrees -->
+    <position name="servo6_command" joint="servo6_rotation"
+              kp="2" kv="0.05"
+              ctrllimited="true"
+              ctrlrange="1.919862 3.141593"/>
+  </actuator>
+</mujoco>
